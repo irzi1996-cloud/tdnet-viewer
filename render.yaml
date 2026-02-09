@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: tdnet-viewer
+    runtime: node
+    buildCommand: npm install --omit=dev
+    startCommand: npm run start:render
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+.env
+*.log
+nul
+Thumbs.db
+.DS_Store
+.claude/

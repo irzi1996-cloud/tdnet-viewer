@@ -1,0 +1,404 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Meiryo', sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  min-height: 100vh;
+}
+
+header {
+  background: #1a237e;
+  color: #fff;
+  padding: 16px 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 検索バー */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.search-bar input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.search-bar button {
+  padding: 8px 24px;
+  background: #1a237e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-bar button:hover {
+  background: #283593;
+}
+
+.search-bar button:disabled {
+  background: #9e9e9e;
+  cursor: not-allowed;
+}
+
+#result-count {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ローディング */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #1a237e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: #666;
+}
+
+/* エラー */
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* テーブル */
+#disclosure-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#disclosure-table thead {
+  background: #e8eaf6;
+}
+
+#disclosure-table th {
+  padding: 12px 10px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+#disclosure-table td {
+  padding: 10px;
+  font-size: 0.85rem;
+  border-top: 1px solid #eee;
+  vertical-align: middle;
+}
+
+#disclosure-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#disclosure-table tbody tr:hover {
+  background: #f5f5f5;
+}
+
+/* 種別バッジ */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-earnings {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.badge-revision-up {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.badge-revision-down {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.badge-revision-unchanged {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.badge-revision-forecast {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+/* 数値カラム */
+.num-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.num-positive {
+  color: #333;
+}
+
+.num-negative {
+  color: #c62828;
+}
+
+/* PDFリンク */
+.pdf-link {
+  color: #1565c0;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.pdf-link:hover {
+  text-decoration: underline;
+}
+
+/* モーダル */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+#modal-title {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  padding-right: 32px;
+  line-height: 1.5;
+}
+
+/* モーダル内テーブル */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.detail-table th,
+.detail-table td {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  font-size: 0.9rem;
+}
+
+.detail-table th {
+  background: #f5f5f5;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.detail-table td {
+  text-align: right;
+}
+
+.detail-section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: #1a237e;
+}
+
+.detail-meta {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.detail-meta span {
+  margin-right: 16px;
+}
+
+/* 変化率(%) */
+.pct-change {
+  font-size: 0.75rem;
+  margin-left: 2px;
+}
+
+.pct-up {
+  color: #c62828;
+}
+
+.pct-down {
+  color: #2e7d32;
+}
+
+/* ユーティリティ */
+.hidden {
+  display: none !important;
+}
+
+/* レスポンシブ */
+@media (max-width: 900px) {
+  main {
+    padding: 12px;
+  }
+
+  .search-bar {
+    flex-wrap: wrap;
+  }
+
+  #disclosure-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1rem;
+  }
+
+  /* 検索バーを縦並びに */
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .search-bar input[type="date"] {
+    width: 100%;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
+
+  /* テーブルフォントサイズ縮小 */
+  #disclosure-table th {
+    font-size: 0.72rem;
+    padding: 8px 4px;
+  }
+
+  #disclosure-table td {
+    font-size: 0.72rem;
+    padding: 6px 4px;
+  }
+
+  /* コード列（2列目）を非表示 */
+  #disclosure-table th:nth-child(2),
+  #disclosure-table td:nth-child(2) {
+    display: none;
+  }
+
+  /* 経常利益列（7列目）を非表示 */
+  #disclosure-table th:nth-child(7),
+  #disclosure-table td:nth-child(7) {
+    display: none;
+  }
+
+  /* バッジを小さく */
+  .badge {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+
+  /* モーダルをほぼ全画面に */
+  .modal {
+    padding: 16px;
+    width: 98%;
+    max-width: none;
+    max-height: 95vh;
+    border-radius: 8px;
+  }
+
+  #modal-title {
+    font-size: 0.95rem;
+  }
+
+  .detail-table th,
+  .detail-table td {
+    font-size: 0.78rem;
+    padding: 6px 8px;
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDNET 決算・業績修正ビューア</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TDNET">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TDNET 決算・業績修正ビューア</h1>
+  </header>
+
+  <main>
+    <section class="search-bar">
+      <label for="date-input">日付:</label>
+      <input type="date" id="date-input">
+      <button id="search-btn">検索</button>
+      <span id="result-count"></span>
+    </section>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>開示情報を取得中...</p>
+    </div>
+
+    <div id="error-message" class="error-message hidden"></div>
+
+    <table id="disclosure-table" class="hidden">
+      <thead>
+        <tr>
+          <th>時刻</th>
+          <th>コード</th>
+          <th>会社名</th>
+          <th>種別</th>
+          <th>売上高</th>
+          <th>営業利益</th>
+          <th>経常利益</th>
+          <th>純利益</th>
+          <th>PDF</th>
+        </tr>
+      </thead>
+      <tbody id="disclosure-tbody"></tbody>
+    </table>
+  </main>
+
+  <!-- 詳細モーダル -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
